@@ -1,0 +1,102 @@
+/* PrivacyGuard Design Tokens — Light & Dark + Bangla-capable system fonts */
+
+:root {
+  --font-sans: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg: #F7F9FC;
+  --surface: #FFFFFF;
+  --surface-alt: #F0F4F8;
+  --text: #14202E;
+  --muted: #5B6B7C;
+  --border: #E3E8EF;
+
+  --primary: #2563EB;
+  --primary-hover: #1D4ED8;
+  --primary-text: #FFFFFF;
+  --primary-bg: #EFF6FF;
+
+  --green: #16A34A;
+  --green-bg: #E8F7EE;
+  --green-text: #14532D;
+
+  --yellow: #D97706;
+  --yellow-bg: #FFF4DB;
+  --yellow-text: #78350F;
+
+  --red: #DC2626;
+  --red-bg: #FDEBEB;
+  --red-text: #7F1D1D;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 8px rgba(20, 32, 46, 0.06);
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1621;
+    --surface: #172231;
+    --surface-alt: #1E2C3E;
+    --text: #E8EEF5;
+    --muted: #9AA9BA;
+    --border: #263548;
+
+    --primary: #5B8DEF;
+    --primary-hover: #739FF4;
+    --primary-text: #0E1621;
+    --primary-bg: rgba(91, 141, 239, 0.16);
+
+    --green: #34D399;
+    --green-bg: rgba(52, 211, 153, 0.14);
+    --green-text: #A7F3D0;
+
+    --yellow: #FBBF24;
+    --yellow-bg: rgba(251, 191, 36, 0.14);
+    --yellow-text: #FDE68A;
+
+    --red: #F87171;
+    --red-bg: rgba(248, 113, 113, 0.15);
+    --red-text: #FECACA;
+
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --focus-ring: 0 0 0 3px rgba(91, 141, 239, 0.45);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0E1621;
+  --surface: #172231;
+  --surface-alt: #1E2C3E;
+  --text: #E8EEF5;
+  --muted: #9AA9BA;
+  --border: #263548;
+
+  --primary: #5B8DEF;
+  --primary-hover: #739FF4;
+  --primary-text: #0E1621;
+  --primary-bg: rgba(91, 141, 239, 0.16);
+
+  --green: #34D399;
+  --green-bg: rgba(52, 211, 153, 0.14);
+  --green-text: #A7F3D0;
+
+  --yellow: #FBBF24;
+  --yellow-bg: rgba(251, 191, 36, 0.14);
+  --yellow-text: #FDE68A;
+
+  --red: #F87171;
+  --red-bg: rgba(248, 113, 113, 0.15);
+  --red-text: #FECACA;
+
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --focus-ring: 0 0 0 3px rgba(91, 141, 239, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

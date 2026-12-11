@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="pgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 10 L110 26 V60 C110 89 90 110 64 118 C38 110 18 89 18 60 V26 Z" fill="url(#pgGrad)" stroke="#14202E" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M34 64 C44 47 54 43 64 43 C74 43 84 47 94 64 C84 81 74 85 64 85 C54 85 44 81 34 64 Z" fill="#FFFFFF"/>
+  <circle cx="64" cy="64" r="12" fill="#14202E"/>
+  <circle cx="68" cy="60" r="4" fill="#FFFFFF"/>
+</svg>

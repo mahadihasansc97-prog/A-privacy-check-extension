@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PrivacyGuard Test — Risky Download</title>
+</head>
+<body>
+  <h1>Risky Download Test</h1>
+  <p>Click a link below to trigger a harmless dummy blob download with a risky filename.</p>
+  <button id="dlExe" type="button">Download dummy setup.exe</button>
+  <button id="dlDouble" type="button">Download dummy invoice.pdf.exe</button>
+
+  <script>
+    function triggerDummy(filename, mime) {
+      const blob = new Blob(['Dummy test payload — harmless text file'], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+    document.getElementById('dlExe').addEventListener('click', () => triggerDummy('setup.exe', 'application/octet-stream'));
+    document.getElementById('dlDouble').addEventListener('click', () => triggerDummy('invoice.pdf.exe', 'application/pdf'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrivacyGuard — Dashboard</title>
+  <link rel="stylesheet" href="../shared/tokens.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="dash-shell">
+    <aside class="sidebar" aria-label="Dashboard navigation">
+      <div class="side-brand">
+        <img src="../../../icons/icon-48.png" alt="PrivacyGuard" width="32" height="32">
+        <div>
+          <strong>PrivacyGuard</strong>
+          <div class="muted" style="font-size:0.75rem">v0.1.0</div>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="nav-btn active" data-view="overview" type="button" data-i18n="nav_overview">Overview</button>
+        <button class="nav-btn" data-view="sites" type="button" data-i18n="nav_sites">Sites</button>
+        <button class="nav-btn" data-view="timeline" type="button" data-i18n="nav_timeline">Timeline</button>
+        <button class="nav-btn" data-view="downloads" type="button" data-i18n="nav_downloads">Downloads</button>
+        <button class="nav-btn" data-view="permissions" type="button" data-i18n="nav_permissions">Permissions</button>
+        <button id="sideSettingsBtn" class="nav-btn" type="button" data-i18n="nav_settings">Settings</button>
+      </nav>
+
+      <div class="side-footer">
+        <div class="pill-toggle" role="group" aria-label="Language">
+          <button id="dashLangBn" type="button" aria-pressed="false">বাংলা</button>
+          <button id="dashLangEn" type="button" aria-pressed="true">EN</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+      <header class="dash-topbar">
+        <h1 id="viewTitle" data-i18n="dash_title">PrivacyGuard Dashboard</h1>
+        <div class="top-actions">
+          <button id="exportCsvBtn" class="btn btn-sm" type="button" data-i18n="dash_export_csv">Export Timeline CSV</button>
+          <button id="exportJsonBtn" class="btn btn-sm" type="button" data-i18n="dash_export_json">Export Report JSON</button>
+          <button id="printBtn" class="btn btn-sm btn-primary" type="button" data-i18n="dash_print_report">Print / Save PDF</button>
+        </div>
+      </header>
+
+      <!-- Overview View -->
+      <section id="view-overview" class="view-panel">
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <span class="muted" data-i18n="dash_stat_sites">Sites scanned</span>
+            <strong id="statSites" class="stat-num">0</strong>
+          </div>
+          <div class="card stat-card">
+            <span class="muted" data-i18n="dash_stat_trackers">Trackers seen (7d)</span>
+            <strong id="statTrackers" class="stat-num">0</strong>
+          </div>
+          <div class="card stat-card">
+            <span class="muted" data-i18n="dash_stat_red_removed">Red cookies removed</span>
+            <strong id="statRedRemoved" class="stat-num">0</strong>
+          </div>
+          <div class="card stat-card">
+            <span class="muted" data-i18n="dash_stat_warnings">Warnings triggered</span>
+            <strong id="statWarnings" class="stat-num">0</strong>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h2 data-i18n="dash_weekly_chart">Trackers seen &amp; blocked this week</h2>
+            <div id="weeklyChartWrap" class="chart-wrap"></div>
+          </div>
+          <div class="card">
+            <h2 data-i18n="dash_top_companies">Top tracker companies</h2>
+            <div id="topCompaniesList" class="bar-list"></div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h2 data-i18n="dash_top_sites">Top 10 most-tracking sites</h2>
+            <div id="topSitesList" class="bar-list"></div>
+          </div>
+          <div class="card">
+            <h2 data-i18n="dash_recent_warnings">Recent warnings &amp; downloads</h2>
+            <ul id="recentWarningsList" class="simple-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sites View -->
+      <section id="view-sites" class="view-panel hidden">
+        <div class="card toolbar">
+          <input id="siteSearchInput" type="search" placeholder="Filter by domain...">
+          <select id="siteSortSelect">
+            <option value="lastVisit">Sort: Recent visit</option>
+            <option value="scoreAsc">Sort: Lowest score</option>
+            <option value="redDesc">Sort: Most red cookies</option>
+          </select>
+        </div>
+        <div class="card table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Site</th>
+                <th>Score</th>
+                <th>Red cookies</th>
+                <th>Trackers</th>
+                <th>Last visit</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="sitesTableBody"></tbody>
+          </table>
+        </div>
+        <div id="siteDetailCard" class="card hidden"></div>
+      </section>
+
+      <!-- Timeline View -->
+      <section id="view-timeline" class="view-panel hidden">
+        <div class="card toolbar">
+          <input id="tlSiteFilter" type="search" placeholder="Filter site...">
+          <select id="tlTypeFilter">
+            <option value="">All event types</option>
+            <option value="tracker_seen">Tracker seen</option>
+            <option value="manual_delete">Manual delete</option>
+            <option value="auto_delete">Auto delete</option>
+            <option value="download">Download</option>
+            <option value="warning">Warning</option>
+            <option value="redirect_flagged">Redirect flagged</option>
+            <option value="hidden_behavior">Hidden behaviour</option>
+          </select>
+          <input id="tlDateFilter" type="date">
+        </div>
+        <div class="card table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Site</th>
+                <th>Type</th>
+                <th>Detail</th>
+              </tr>
+            </thead>
+            <tbody id="timelineTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Downloads View -->
+      <section id="view-downloads" class="view-panel hidden">
+        <div class="card table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>File</th>
+                <th>Source site</th>
+                <th>Status</th>
+                <th>Reasons</th>
+              </tr>
+            </thead>
+            <tbody id="downloadsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Permissions View -->
+      <section id="view-permissions" class="view-panel hidden">
+        <div class="card note-banner">
+          <p class="muted" data-i18n="perm_honest_note"></p>
+        </div>
+        <div class="card toolbar">
+          <input id="permOriginInput" type="text" data-i18n-placeholder="perm_check_domain" placeholder="Check domain (e.g. https://example.com)">
+          <button id="permCheckBtn" class="btn btn-primary btn-sm" type="button">Check</button>
+          <button id="permResetAllBtn" class="btn btn-danger btn-sm" type="button" data-i18n="perm_reset_all">Reset all risky permissions</button>
+        </div>
+        <div class="card table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Origin</th>
+                <th>Camera</th>
+                <th>Mic</th>
+                <th>Location</th>
+                <th>Notifications</th>
+                <th>Pop-ups</th>
+                <th>Auto-DL</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="permissionsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

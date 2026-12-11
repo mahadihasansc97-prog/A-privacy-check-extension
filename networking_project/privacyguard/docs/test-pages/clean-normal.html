@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PrivacyGuard Test — Clean Normal Site</title>
+</head>
+<body>
+  <h1>Clean Normal Page</h1>
+  <p>This page sets no trackers, no hidden iframes, no unrequested popups, and no fingerprinting probes.</p>
+  <button id="benignBtn" type="button">Normal Button</button>
+  <script>
+    document.cookie = "pg_session=abc123; path=/; SameSite=Lax";
+    document.getElementById('benignBtn').addEventListener('click', () => {
+      document.getElementById('benignBtn').textContent = 'Clicked!';
+    });
+  </script>
+</body>
+</html>

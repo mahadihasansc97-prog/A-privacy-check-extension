@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrivacyGuard — Options</title>
+  <link rel="stylesheet" href="../shared/tokens.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="options-wrap">
+    <header class="opt-header">
+      <div class="opt-brand">
+        <img src="../../../icons/icon-48.png" alt="PrivacyGuard" width="36" height="36">
+        <div>
+          <h1 data-i18n="opt_title">PrivacyGuard Settings</h1>
+          <span class="muted">v0.1.0 • Local-only privacy protection</span>
+        </div>
+      </div>
+      <div id="savedBanner" class="chip chip-green hidden" role="status" data-i18n="opt_saved">Settings saved</div>
+    </header>
+
+    <section class="card opt-section">
+      <div class="field-row">
+        <label for="optLanguage" data-i18n="opt_language">Language</label>
+        <select id="optLanguage">
+          <option value="en">English</option>
+          <option value="bn">বাংলা (Bangla)</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <label for="optMode" data-i18n="opt_mode">Detail level</label>
+        <select id="optMode">
+          <option value="simple" data-i18n="mode_simple">Simple</option>
+          <option value="expert" data-i18n="mode_expert">Expert</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <label for="optTheme" data-i18n="opt_theme">Theme</label>
+        <select id="optTheme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <label for="optAutoClean" data-i18n="opt_autoclean">Auto-clean red cookies (except trusted sites)</label>
+        <select id="optAutoClean">
+          <option value="off">Off</option>
+          <option value="onTabClose">When tab closes</option>
+          <option value="onBrowserClose">When browser closes</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card opt-section">
+      <label class="toggle-row">
+        <input id="optDownloadProtect" type="checkbox">
+        <span data-i18n="opt_dl_protect">Pause &amp; warn on risky downloads</span>
+      </label>
+      <label class="toggle-row">
+        <input id="optTrackerBlock" type="checkbox">
+        <span data-i18n="opt_tracker_block">Block known third-party trackers</span>
+      </label>
+      <label class="toggle-row">
+        <input id="optPhishProtect" type="checkbox">
+        <span data-i18n="opt_phish_protect">Warn on phishing &amp; look-alike sites</span>
+      </label>
+      <label class="toggle-row">
+        <input id="optCookieBanner" type="checkbox">
+        <span data-i18n="opt_cookie_banner">Auto-reject cookie banners (experimental, after page load)</span>
+      </label>
+    </section>
+
+    <section class="card opt-section">
+      <div class="field-row">
+        <label for="optListUpdates" data-i18n="opt_list_updates">Optional offline list refresh</label>
+        <select id="optListUpdates">
+          <option value="off">Off (100% offline)</option>
+          <option value="weekly">Weekly</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <label for="optListUrl" data-i18n="opt_list_url">Static list JSON URL (optional)</label>
+        <div class="inline-group">
+          <input id="optListUrl" type="url" placeholder="https://example.com/privacyguard-lists.json">
+          <button id="refreshNowBtn" class="btn btn-sm" type="button">Refresh now</button>
+        </div>
+      </div>
+      <p id="refreshStatus" class="muted" style="margin:6px 0 0; font-size:0.85rem;"></p>
+    </section>
+
+    <section class="card opt-section">
+      <h2>AI Security Analysis (Optional Backend)</h2>
+      <p class="muted" style="margin:0 0 10px; font-size:0.86rem;">API keys stay strictly on your backend server (`backend/server.mjs`), never in the extension. Leave blank to use offline rule-based explanations.</p>
+      <div class="field-row">
+        <label for="optAiBackendUrl" data-i18n="opt_ai_backend">AI Explanation Backend URL (HTTPS)</label>
+        <input id="optAiBackendUrl" type="url" placeholder="http://127.0.0.1:8787">
+      </div>
+      <label class="toggle-row">
+        <input id="optAiConsent" type="checkbox">
+        <span data-i18n="opt_ai_consent">Allow sending sanitized site risk metadata to configured AI backend</span>
+      </label>
+    </section>
+
+    <section class="card opt-section">
+      <h2 data-i18n="opt_whitelist">Trusted sites (never auto-cleaned)</h2>
+      <div class="inline-group">
+        <input id="whitelistInput" type="text" placeholder="example.com">
+        <button id="addWhitelistBtn" class="btn btn-primary btn-sm" type="button">Add</button>
+      </div>
+      <ul id="whitelistItems" class="whitelist-items"></ul>
+    </section>
+
+    <section class="card opt-section">
+      <h2>Data &amp; Privacy</h2>
+      <div class="inline-group" style="flex-wrap:wrap;">
+        <button id="exportJsonBtn" class="btn" type="button" data-i18n="dash_export_json">Export Report JSON</button>
+        <button id="exportCsvBtn" class="btn" type="button" data-i18n="dash_export_csv">Export Timeline CSV</button>
+        <button id="openDashBtn" class="btn" type="button" data-i18n="btn_open_dashboard">Dashboard</button>
+        <button id="clearAllBtn" class="btn btn-danger" type="button" data-i18n="opt_clear_all">Clear all local data</button>
+      </div>
+      <div class="about-box muted">
+        <p><strong>PrivacyGuard v0.1.0</strong> — Manifest V3, zero telemetry, zero remote code.</p>
+        <p>Open-source data licences: Disconnect Services List (CC BY-NC-SA 4.0), Open Cookie Database (Apache 2.0), URLhaus / Phishing.Database (CC0 / Open-Source).</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

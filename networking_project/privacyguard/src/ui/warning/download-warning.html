@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrivacyGuard — Download Warning</title>
+  <link rel="stylesheet" href="../shared/tokens.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="download-warning.css">
+</head>
+<body>
+  <header class="warn-header">
+    <div class="warn-badge" aria-hidden="true">!</div>
+    <div>
+      <h1 id="title" data-i18n="warn_dl_title">Risky Download Paused</h1>
+      <p class="muted" id="subSite"></p>
+    </div>
+  </header>
+
+  <main class="warn-body">
+    <section class="card file-card">
+      <div class="file-row">
+        <span class="file-icon" id="fileIcon"></span>
+        <div class="file-meta">
+          <div class="label muted" data-i18n="warn_dl_file">File name</div>
+          <div class="file-name" id="fileName">—</div>
+          <div class="label muted" style="margin-top:6px" data-i18n="warn_dl_source">Source site</div>
+          <div class="source-host" id="sourceSite">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-h" data-i18n="warn_dl_reasons">Why PrivacyGuard paused this</h2>
+      <ul id="reasonsList" class="reasons-list"></ul>
+      <p class="note muted" data-i18n="warn_dl_note">Note: Chrome's built-in Safe Browsing also runs alongside PrivacyGuard.</p>
+    </section>
+
+    <div class="actions">
+      <button id="cancelBtn" class="btn btn-danger" type="button" data-i18n="warn_dl_cancel">Cancel and delete</button>
+      <button id="keepBtn" class="btn" type="button" data-i18n="warn_dl_keep">Keep file anyway</button>
+    </div>
+  </main>
+
+  <script type="module" src="download-warning.js"></script>
+</body>
+</html>

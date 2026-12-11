@@ -1,0 +1,39 @@
+{
+  "platforms": [
+    {
+      "name": "OneTrust",
+      "selectors": [
+        "#onetrust-reject-all-handler",
+        ".onetrust-close-btn-handler.banner-close-button",
+        "button.ot-pc-refuse-all-handler"
+      ]
+    },
+    {
+      "name": "Cookiebot",
+      "selectors": [
+        "#CybotCookiebotDialogBodyButtonDecline",
+        "#CybotCookiebotDialogBodyLevelButtonLevelOptinDeclineAll",
+        "a#CybotCookiebotDialogBodyButtonDecline"
+      ]
+    },
+    {
+      "name": "Quantcast",
+      "selectors": [
+        ".qc-cmp2-summary-buttons button[mode='secondary']",
+        "button.css-47sehv[aria-label*='DISAGREE' i]"
+      ]
+    },
+    {
+      "name": "Generic",
+      "textPatterns": [
+        "^reject all$",
+        "^decline all$",
+        "^only necessary$",
+        "^necessary only$",
+        "^use necessary cookies only$",
+        "^refuse all$",
+        "^essential only$"
+      ]
+    }
+  ]
+}

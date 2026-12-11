@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to PrivacyGuard</title>
+  <link rel="stylesheet" href="../shared/tokens.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <main class="onboard-wrap">
+    <div class="card onboard-card">
+      <div class="onboard-head">
+        <img src="../../../icons/icon-48.png" alt="PrivacyGuard" width="40" height="40">
+        <div>
+          <h1 data-i18n="onboard_title">Welcome to PrivacyGuard</h1>
+          <div class="steps-dots" id="stepDots" aria-label="Progress">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+        <div class="pill-toggle" style="margin-left:auto">
+          <button id="obLangBn" type="button" aria-pressed="false">বাংলা</button>
+          <button id="obLangEn" type="button" aria-pressed="true">EN</button>
+        </div>
+      </div>
+
+      <!-- Step 1 -->
+      <section id="step1" class="step-panel">
+        <h2 data-i18n="onboard_step1_title">See what websites do, in plain words</h2>
+        <ul class="feature-list">
+          <li><strong>Cookies:</strong> Green (safe/login), Yellow (watch/analytics), Red (tracking) — with plain reasons and 1-click delete + Undo.</li>
+          <li><strong>Background signals:</strong> Spots third-party trackers, hidden iframes, forced popups, redirects, and fingerprinting APIs.</li>
+          <li><strong>Risky downloads &amp; phishing:</strong> Pauses suspicious downloads and warns on offline-listed or look-alike domains.</li>
+          <li><strong>100% Local:</strong> Everything stays on your device. No accounts, no telemetry, no cloud sync.</li>
+        </ul>
+        <div class="honest-box">
+          <strong data-i18n="honest_scope_title">What PrivacyGuard can & cannot see</strong>
+          <p class="muted" data-i18n="honest_scope_body"></p>
+        </div>
+      </section>
+
+      <!-- Step 2 -->
+      <section id="step2" class="step-panel hidden">
+        <h2 data-i18n="onboard_step2_title">Choose your language and view</h2>
+        <div class="choice-group">
+          <label class="choice-card">
+            <input type="radio" name="obLang" value="en" checked>
+            <div>
+              <strong>English</strong>
+              <p class="muted">Clear, everyday English explanations.</p>
+            </div>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="obLang" value="bn">
+            <div>
+              <strong>বাংলা (Bangla)</strong>
+              <p class="muted">সহজ ও স্বাভাবিক বাংলায় সব তথ্য।</p>
+            </div>
+          </label>
+        </div>
+
+        <h3 style="margin:18px 0 8px" data-i18n="opt_mode">Detail level</h3>
+        <div class="choice-group">
+          <label class="choice-card">
+            <input type="radio" name="obMode" value="simple" checked>
+            <div>
+              <strong data-i18n="mode_simple">Simple</strong>
+              <p class="muted">Colours, short sentences, big buttons.</p>
+            </div>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="obMode" value="expert">
+            <div>
+              <strong data-i18n="mode_expert">Expert</strong>
+              <p class="muted">Full cookie attributes, tracker domains, redirect hops.</p>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Step 3 -->
+      <section id="step3" class="step-panel hidden">
+        <h2 data-i18n="onboard_step3_title">Pick your protection level</h2>
+        <div class="choice-group vertical">
+          <label class="choice-card">
+            <input type="radio" name="obPreset" value="balanced" checked>
+            <div>
+              <strong data-i18n="preset_balanced">Balanced (Recommended)</strong>
+              <p class="muted" data-i18n="preset_balanced_desc"></p>
+            </div>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="obPreset" value="strict">
+            <div>
+              <strong data-i18n="preset_strict">Strict</strong>
+              <p class="muted" data-i18n="preset_strict_desc"></p>
+            </div>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="obPreset" value="minimal">
+            <div>
+              <strong data-i18n="preset_minimal">Minimal</strong>
+              <p class="muted" data-i18n="preset_minimal_desc"></p>
+            </div>
+          </label>
+        </div>
+
+        <div class="tip-box">
+          <span data-i18n="onboard_pin_tip"></span>
+        </div>
+      </section>
+
+      <div class="onboard-footer">
+        <button id="prevBtn" class="btn hidden" type="button" data-i18n="onboard_back">Back</button>
+        <button id="nextBtn" class="btn btn-primary" type="button" style="margin-left:auto" data-i18n="onboard_next">Next</button>
+        <button id="finishBtn" class="btn btn-primary hidden" type="button" style="margin-left:auto" data-i18n="onboard_finish">Start browsing safely</button>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="onboarding.js"></script>
+</body>
+</html>

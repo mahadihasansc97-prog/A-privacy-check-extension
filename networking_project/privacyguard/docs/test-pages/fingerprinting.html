@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PrivacyGuard Test — Fingerprinting</title>
+</head>
+<body>
+  <h1>Fingerprinting Signals Test</h1>
+  <p>Invokes Canvas toDataURL, WebGL RENDERER query, OfflineAudioContext, font enumeration (&gt; 8 checks), and RTCPeerConnection.</p>
+  <pre id="out">Running probes...</pre>
+  <script>
+    const out = [];
+    // 1. Canvas
+    try {
+      const c = document.createElement('canvas');
+      c.width = 200; c.height = 40;
+      const ctx = c.getContext('2d');
+      ctx.fillText('PrivacyGuard FP Test', 10, 20);
+      c.toDataURL();
+      out.push('canvas: ok');
+    } catch {}
+
+    // 2. WebGL
+    try {
+      const c = document.createElement('canvas');
+      const gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+      if (gl) {
+        gl.getParameter(gl.RENDERER);
+        out.push('webgl: ok');
+      }
+    } catch {}
+
+    // 3. Audio
+    try {
+      const ac = new OfflineAudioContext(1, 4410, 44100);
+      ac.startRendering().catch(() => {});
+      out.push('audio: ok');
+    } catch {}
+
+    // 4. Font enumeration (> 8 checks)
+    try {
+      const fonts = ['Arial', 'Verdana', 'Tahoma', 'Georgia', 'Courier New', 'Impact', 'Times New Roman', 'Comic Sans MS', 'Trebuchet MS', 'Palatino'];
+      fonts.forEach((f) => document.fonts.check(`12px "${f}"`));
+      out.push('fonts: ok');
+    } catch {}
+
+    // 5. WebRTC
+    try {
+      const pc = new RTCPeerConnection();
+      pc.createDataChannel('fp');
+      pc.close();
+      out.push('webrtc: ok');
+    } catch {}
+
+    document.getElementById('out').textContent = out.join('\n');
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrivacyGuard — Unsafe Site Warning</title>
+  <link rel="stylesheet" href="../shared/tokens.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="site-warning.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="card warn-card" role="alertdialog" aria-labelledby="warnTitle">
+      <div class="icon-ring" id="warnIcon" aria-hidden="true"></div>
+      <h1 id="warnTitle" data-i18n="warn_site_title">Warning: Potentially Unsafe Site</h1>
+      <p class="target-host" id="targetHost"></p>
+      <ul id="reasonsList" class="reasons"></ul>
+
+      <div class="actions">
+        <button id="backBtn" class="btn btn-primary" type="button" data-i18n="warn_site_back">Go back to safety</button>
+        <button id="continueLink" class="link-btn muted" type="button" data-i18n="warn_site_continue">Continue anyway (not recommended)</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="site-warning.js"></script>
+</body>
+</html>

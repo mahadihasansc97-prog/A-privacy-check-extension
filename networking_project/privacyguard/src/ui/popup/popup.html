@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrivacyGuard</title>
+  <link rel="stylesheet" href="../shared/tokens.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="popup-header">
+    <div class="brand">
+      <img src="../../../icons/icon-32.png" alt="PrivacyGuard" width="24" height="24">
+      <div class="site-wrap">
+        <span id="siteHostname" class="site-host">...</span>
+        <span id="whitelistBadge" class="trust-pill hidden"></span>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="pill-toggle" role="group" aria-label="Language">
+        <button id="langBnBtn" type="button" aria-pressed="false">বাংলা</button>
+        <button id="langEnBtn" type="button" aria-pressed="true">EN</button>
+      </div>
+      <button id="settingsBtn" class="btn-icon" type="button" data-i18n-aria="btn_settings" title="Settings"></button>
+    </div>
+  </header>
+
+  <main id="popupMain" class="popup-main">
+    <!-- Loading Skeleton -->
+    <div id="loadingState" class="state-box">
+      <div class="skeleton" style="height:108px; margin-bottom:10px;"></div>
+      <div class="skeleton" style="height:56px; margin-bottom:10px;"></div>
+      <div class="skeleton" style="height:44px;"></div>
+    </div>
+
+    <!-- Restricted / Error State -->
+    <div id="restrictedState" class="card state-box hidden" role="status">
+      <div id="restrictedIcon" class="state-icon"></div>
+      <h2 id="restrictedTitle" data-i18n="status_restricted">Can't scan this page</h2>
+      <p id="restrictedDesc" class="muted" data-i18n="status_restricted_desc"></p>
+    </div>
+
+    <!-- Main Report Content -->
+    <div id="reportContent" class="hidden">
+      <!-- Live status / undo / reload banner -->
+      <div id="toastBanner" class="card toast-banner hidden" role="status" aria-live="polite">
+        <span id="toastText"></span>
+        <div class="toast-actions">
+          <button id="undoBtn" class="btn btn-sm btn-primary hidden" type="button" data-i18n="btn_undo">Undo</button>
+          <button id="reloadTabBtn" class="btn btn-sm hidden" type="button" data-i18n="btn_reload_tab">Reload tab</button>
+        </div>
+      </div>
+
+      <!-- Inline Confirmation Dialog -->
+      <div id="confirmBox" class="card confirm-box hidden" role="alertdialog" aria-labelledby="confirmTitle">
+        <strong id="confirmTitle" data-i18n="confirm_delete_title">Confirm cookie removal</strong>
+        <p id="confirmBody" class="muted"></p>
+        <div class="confirm-actions">
+          <button id="confirmCancelBtn" class="btn btn-sm" type="button" data-i18n="btn_cancel">Cancel</button>
+          <button id="confirmOkBtn" class="btn btn-sm btn-danger" type="button">Delete</button>
+        </div>
+      </div>
+
+      <!-- Score Card -->
+      <section class="card score-card" aria-label="Site risk score">
+        <div class="score-top">
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 80 80" width="74" height="74" aria-hidden="true">
+              <circle class="gauge-bg" cx="40" cy="40" r="33" />
+              <circle id="gaugeRing" class="gauge-fg" cx="40" cy="40" r="33" stroke-dasharray="207.3" stroke-dashoffset="0" />
+            </svg>
+            <span id="scoreValue" class="gauge-num">--</span>
+          </div>
+          <div class="score-info">
+            <div class="verdict-row">
+              <span id="verdictBadge" class="verdict-pill"></span>
+            </div>
+            <p id="verdictLine" class="verdict-line"></p>
+          </div>
+        </div>
+        <div id="scoreReasons" class="reasons-chips"></div>
+        <button id="unblockSiteBtn" class="btn btn-sm hidden" style="margin-top:8px; width:100%;" type="button" data-i18n="btn_unblock_site"></button>
+      </section>
+
+      <!-- Cookie Summary Tiles -->
+      <section class="summary-grid" aria-label="Cookie summary">
+        <button id="tileGreen" class="summary-tile tile-green" type="button" data-filter="green" aria-pressed="false">
+          <span class="tile-dot dot-green" aria-hidden="true">✓</span>
+          <strong id="countGreen">0</strong>
+          <span class="tile-lbl" data-i18n="cookies_green">Safe</span>
+        </button>
+        <button id="tileYellow" class="summary-tile tile-yellow" type="button" data-filter="yellow" aria-pressed="false">
+          <span class="tile-dot dot-yellow" aria-hidden="true">!</span>
+          <strong id="countYellow">0</strong>
+          <span class="tile-lbl" data-i18n="cookies_yellow">Watch</span>
+        </button>
+        <button id="tileRed" class="summary-tile tile-red" type="button" data-filter="red" aria-pressed="false">
+          <span class="tile-dot dot-red" aria-hidden="true">✕</span>
+          <strong id="countRed">0</strong>
+          <span class="tile-lbl" data-i18n="cookies_red">Tracking</span>
+        </button>
+      </section>
+
+      <!-- Primary Actions -->
+      <section class="actions-row">
+        <button id="deleteRedBtn" class="btn btn-danger btn-main" type="button"></button>
+        <button id="trustSiteBtn" class="btn btn-trust" type="button"></button>
+      </section>
+      <div id="expertBulkActions" class="expert-bulk hidden">
+        <button id="deleteNonEssentialBtn" class="btn btn-sm" type="button"></button>
+        <button id="deleteSelectedBtn" class="btn btn-sm hidden" type="button"></button>
+      </div>
+
+      <!-- What this site accesses from your device & browser -->
+      <section class="card access-card" aria-label="Device and browser access">
+        <strong class="access-title" data-i18n="device_access_title">What this site accesses from you</strong>
+        <ul id="deviceAccessList" class="access-list"></ul>
+      </section>
+
+      <!-- What this site is doing -->
+      <details class="card accordion" open>
+        <summary class="acc-summary">
+          <span data-i18n="what_doing_title">What this site is doing</span>
+          <span id="watchingPill" class="chip"></span>
+        </summary>
+        <div id="activityList" class="activity-list"></div>
+      </details>
+
+      <!-- Cookie List -->
+      <details id="cookieAccordion" class="card accordion">
+        <summary class="acc-summary">
+          <span id="cookieSectionTitle">Cookies (0)</span>
+          <span id="activeFilterChip" class="chip hidden"></span>
+        </summary>
+        <div id="cookieEmptyMsg" class="muted empty-cookies hidden" data-i18n="status_empty">No cookies set yet</div>
+        <div id="cookiePurposeGroups" class="purpose-groups"></div>
+        <button id="toggleRawCookiesBtn" class="btn btn-sm hidden" style="width:100%; margin-top:8px;" type="button"></button>
+        <ul id="cookieList" class="cookie-list"></ul>
+      </details>
+
+      <!-- AI Security Analysis (Expandable) -->
+      <details id="aiAccordion" class="card accordion">
+        <summary class="acc-summary">
+          <span data-i18n="ai_section_title">AI Security Analysis</span>
+          <span id="aiStatusPill" class="chip hidden"></span>
+        </summary>
+        <div class="ai-panel">
+          <button id="aiAnalyzeBtn" class="btn btn-primary btn-sm" style="width:100%;" type="button" data-i18n="ai_btn_analyze">Analyze Website</button>
+          <p id="aiHintText" class="muted ai-note" data-i18n="ai_not_analyzed"></p>
+          <div id="aiErrorBox" class="hidden" role="alert">
+            <p id="aiErrorText" class="ai-err"></p>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+              <button id="aiRetryBtn" class="btn btn-sm" type="button" data-i18n="ai_btn_retry">Retry Analysis</button>
+              <button id="aiReloadExtBtn" class="btn btn-sm btn-primary hidden" type="button" data-i18n="ai_btn_reload_ext">Reload Extension</button>
+            </div>
+          </div>
+          <div id="aiResultWrap" class="ai-result hidden"></div>
+        </div>
+      </details>
+
+      <!-- Honest Scope Help Drawer -->
+      <section id="helpDrawer" class="card help-drawer hidden">
+        <div class="help-head">
+          <strong data-i18n="honest_scope_title">What PrivacyGuard can & cannot see</strong>
+          <button id="closeHelpBtn" class="btn-icon" type="button" aria-label="Close">✕</button>
+        </div>
+        <p class="muted" data-i18n="honest_scope_body"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="popup-footer">
+    <button id="openDashboardBtn" class="btn btn-sm" type="button" data-i18n="btn_open_dashboard">Dashboard</button>
+    <div class="pill-toggle" role="group" aria-label="Mode">
+      <button id="modeSimpleBtn" type="button" aria-pressed="true" data-i18n="mode_simple">Simple</button>
+      <button id="modeExpertBtn" type="button" aria-pressed="false" data-i18n="mode_expert">Expert</button>
+    </div>
+    <button id="helpBtn" class="btn btn-sm" type="button" data-i18n="btn_help">Help</button>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

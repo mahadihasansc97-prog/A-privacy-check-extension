@@ -1,0 +1,43 @@
+{
+  "extensions": [
+    ".exe",
+    ".msi",
+    ".bat",
+    ".cmd",
+    ".scr",
+    ".ps1",
+    ".vbs",
+    ".js",
+    ".jar",
+    ".apk",
+    ".dmg",
+    ".pkg",
+    ".iso",
+    ".lnk",
+    ".hta"
+  ],
+  "mimeTypes": {
+    ".exe": ["application/x-msdownload", "application/x-dosexec", "application/vnd.microsoft.portable-executable", "application/octet-stream"],
+    ".msi": ["application/x-msi", "application/octet-stream"],
+    ".bat": ["application/x-bat", "text/plain"],
+    ".cmd": ["application/cmd", "text/plain"],
+    ".ps1": ["application/x-powershell", "text/plain"],
+    ".vbs": ["text/vbscript", "application/x-vbs"],
+    ".js": ["application/javascript", "text/javascript", "application/x-javascript"],
+    ".jar": ["application/java-archive", "application/x-java-archive"],
+    ".apk": ["application/vnd.android.package-archive"],
+    ".dmg": ["application/x-apple-diskimage", "application/octet-stream"],
+    ".pkg": ["application/x-newton-compatible-pkg", "application/octet-stream"],
+    ".iso": ["application/x-iso9660-image", "application/octet-stream"],
+    ".hta": ["application/hta", "text/html"]
+  },
+  "safeMimesForExecCheck": [
+    "image/png",
+    "image/jpeg",
+    "image/gif",
+    "image/webp",
+    "application/pdf",
+    "text/csv",
+    "text/plain"
+  ]
+}
